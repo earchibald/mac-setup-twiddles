@@ -1,0 +1,56 @@
+name: Twiddles
+options:
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: LMMVWL22J9
+targets:
+  Twiddles:
+    type: application
+    platform: macOS
+    sources: [Sources/Twiddles]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.earchibald.Twiddles
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 Eugene Archibald"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # Not sandboxed: the app writes other apps' preferences and runs Homebrew.
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_STYLE: Manual
+      configs:
+        Debug:
+          CODE_SIGN_IDENTITY: "-"
+        Release:
+          CODE_SIGN_IDENTITY: "Developer ID Application"
+          OTHER_CODE_SIGN_FLAGS: "--timestamp"
+  TwiddlesTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [Tests/TwiddlesTests]
+    dependencies:
+      - target: Twiddles
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+schemes:
+  Twiddles:
+    build:
+      targets:
+        Twiddles: all
+        TwiddlesTests: [test]
+    test:
+      targets: [TwiddlesTests]
+    archive:
+      config: Release
